@@ -1,0 +1,2 @@
+# The scripts need LF line endings, also in a checkout made on Windows.
+* text=auto eol=lf
