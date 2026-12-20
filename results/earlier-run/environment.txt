@@ -1,0 +1,67 @@
+date: 2026-12-02T14:34:35Z
+uname: Linux vm 6.18.44-fc-v1098 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python: Python 3.13.18
+binary: build/wbbench  rounds: 100  pin option: --require-pin
+sha256: 2b0086f9ab69a7b68cf3946277dd05151b63e84f720748106c8c9c4156fc34db  build/wbbench
+sha256: 21608115832cf6ad70eada689a5fd589dcd0e9d76c5d89d433ab82df54dd876f  wbbench.c
+sha256: 13790e8c21a92a88e60242ba6a22146b00c5e0b7be9f2fc66f782e27aba467e2  prims.h
+sha256: 1c6c3f40cc3c68c3317b8a79ff672210d00450940b9d0e793686104689486d80  hctr2_ref_shared.c
+sha256: 102145b59e8f5690e7743b95965a4a7079824d0ca3248997705930fdbd636a46  hctr2_ref_asis.c
+sha256: e0e864918e4906983bf1824691c08c30d97ec04aa121e8a08b9794b2f06e7400  ref_wrap.inc
+sha256: 8694554c781e71113700a21368c4a418f192bb47100235ecf8dbd2eb3fd988b5  ref_support.c
+--- lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           52 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Processor @ 2.30GHz
+CPU family:                              6
+Model:                                   173
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                4600.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               96 KiB (2 instances)
+L1i cache:                               128 KiB (2 instances)
+L2 cache:                                4 MiB (2 instances)
+L3 cache:                                504 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI Vulnerable
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+--- thread siblings of cpu1
+1
+--- deps.lock
+# Pinned upstream commits the reported numbers were produced with.
+# Override on the command line to try newer code, e.g.  ANIMAGUS_REF=main make deps
+ANIMAGUS_URL=https://github.com/gulnihalozturk/animagus
+ANIMAGUS_REF=${ANIMAGUS_REF:-69a81416d67ef9f3e28d47859831618d4e4f960a}
+CONCERTINA_URL=https://github.com/gulnihalozturk/concertina
+CONCERTINA_REF=${CONCERTINA_REF:-696b9f72e9a6e2767e75486a290445f993900f04}
+HCTR2_URL=https://github.com/google/hctr2
+HCTR2_REF=${HCTR2_REF:-0b0b5375b7aa866c6dfc55cd3f11bb07d2b7aa46}

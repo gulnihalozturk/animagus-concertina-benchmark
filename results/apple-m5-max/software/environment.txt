@@ -1,0 +1,59 @@
+date: 2026-12-20T13:20:28Z
+uname: Darwin 27.0.0 arm64
+gcc: Apple clang version 21.0.0 (clang-2100.4.1.1)
+python: Python 3.15.2
+binary: build/wbbench  rounds: 50  pin option: none
+sha256: 02e10d99cc5caa1ce45abb37cf5218e4bbd4d191a98156376d01b722d9b0aab2  build/wbbench
+sha256: 123454d8512943a59ae176d71fda04a6d7c4486cca6c20ea8badbb265f45b5f1  wbbench.c
+sha256: 89cd19d889fad20a0cb5205b3a1a1c9c7ade49cfadabb4725b5bcef30afc70dd  prims.h
+sha256: 1c6c3f40cc3c68c3317b8a79ff672210d00450940b9d0e793686104689486d80  hctr2_ref_shared.c
+sha256: 102145b59e8f5690e7743b95965a4a7079824d0ca3248997705930fdbd636a46  hctr2_ref_asis.c
+sha256: e0e864918e4906983bf1824691c08c30d97ec04aa121e8a08b9794b2f06e7400  ref_wrap.inc
+sha256: 8694554c781e71113700a21368c4a418f192bb47100235ecf8dbd2eb3fd988b5  ref_support.c
+sha256: 7a54dbe7994cb7754f4eeaa76d53e3a8f1d633eec1ed6dc9ebfd58bedd7791c5  prims_arm64.h
+sha256: 2e53ae6aba9612afdc60f241abaf55970b5e424c66e637afc9c659ab55b14c1f  keccak_arm64.h
+sha256: 5244f7c637282d8455c4feab5b80dbb11c99f85939ddfcc65ab24b3217832ae4  platform_arm64.h
+sha256: 45144ea25c712f988381b3810b7a8f5fd3c1893230d5edcd9aa8c9f5de0c4de4  hctr2_ref_arm64.c
+--- lscpu
+lscpu not available
+--- sysctl
+machdep.cpu.brand_string: Apple M5 Max
+hw.perflevel0.physicalcpu: 6
+hw.perflevel0.physicalcpu_max: 6
+hw.perflevel0.logicalcpu: 6
+hw.perflevel0.logicalcpu_max: 6
+hw.perflevel0.l1icachesize: 196608
+hw.perflevel0.l1dcachesize: 131072
+hw.perflevel0.l2cachesize: 16777216
+hw.perflevel0.cpusperl2: 6
+hw.perflevel0.name: Super
+hw.perflevel1.physicalcpu: 12
+hw.perflevel1.physicalcpu_max: 12
+hw.perflevel1.logicalcpu: 12
+hw.perflevel1.logicalcpu_max: 12
+hw.perflevel1.l1icachesize: 131072
+hw.perflevel1.l1dcachesize: 65536
+hw.perflevel1.l2cachesize: 8388608
+hw.perflevel1.cpusperl2: 6
+hw.perflevel1.name: Performance
+hw.optional.arm.FEAT_AES: 1
+hw.optional.arm.FEAT_PMULL: 1
+hw.optional.arm.FEAT_SHA3: 1
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+--- thread siblings of cpu1
+not available
+--- deps.lock
+# Pinned upstream commits the reported numbers were produced with.
+# Override on the command line to try newer code, e.g.  ANIMAGUS_REF=main make deps
+ANIMAGUS_URL=https://github.com/gulnihalozturk/animagus
+# AArch64 needs a later commit of Animagus, which builds on macOS; the scheme is the same.
+case $(uname -m) in
+arm64|aarch64) ANIMAGUS_REF=${ANIMAGUS_REF:-376602d46de376f0e9257d5b90109d94fcc348fe} ;;
+esac
+ANIMAGUS_REF=${ANIMAGUS_REF:-69a81416d67ef9f3e28d47859831618d4e4f960a}
+CONCERTINA_URL=https://github.com/gulnihalozturk/concertina
+CONCERTINA_REF=${CONCERTINA_REF:-696b9f72e9a6e2767e75486a290445f993900f04}
+HCTR2_URL=https://github.com/google/hctr2
+HCTR2_REF=${HCTR2_REF:-0b0b5375b7aa866c6dfc55cd3f11bb07d2b7aa46}

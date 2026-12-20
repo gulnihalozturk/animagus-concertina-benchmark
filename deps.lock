@@ -1,0 +1,12 @@
+# Pinned upstream commits the reported numbers were produced with.
+# Override on the command line to try newer code, e.g.  ANIMAGUS_REF=main make deps
+ANIMAGUS_URL=https://github.com/gulnihalozturk/animagus
+# AArch64 needs a later commit of Animagus, which builds on macOS; the scheme is the same.
+case $(uname -m) in
+arm64|aarch64) ANIMAGUS_REF=${ANIMAGUS_REF:-376602d46de376f0e9257d5b90109d94fcc348fe} ;;
+esac
+ANIMAGUS_REF=${ANIMAGUS_REF:-69a81416d67ef9f3e28d47859831618d4e4f960a}
+CONCERTINA_URL=https://github.com/gulnihalozturk/concertina
+CONCERTINA_REF=${CONCERTINA_REF:-696b9f72e9a6e2767e75486a290445f993900f04}
+HCTR2_URL=https://github.com/google/hctr2
+HCTR2_REF=${HCTR2_REF:-0b0b5375b7aa866c6dfc55cd3f11bb07d2b7aa46}
